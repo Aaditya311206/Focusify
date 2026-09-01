@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Nirvana | Pricing &amp; FAQ</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Hanken+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-primary-container": "#858484",
+                    "on-error-container": "#93000a",
+                    "surface-container-low": "#f7f3f2",
+                    "on-surface": "#1c1b1b",
+                    "error-container": "#ffdad6",
+                    "surface-container": "#f1edec",
+                    "outline-variant": "#c4c7c7",
+                    "on-primary-fixed": "#1b1b1b",
+                    "surface-dim": "#ddd9d8",
+                    "secondary-fixed-dim": "#b4cdb8",
+                    "background": "#fdf8f8",
+                    "on-tertiary-container": "#73869a",
+                    "surface-container-high": "#ebe7e6",
+                    "inverse-primary": "#c8c6c5",
+                    "secondary": "#4d6453",
+                    "primary-fixed": "#e5e2e1",
+                    "inverse-on-surface": "#f4f0ef",
+                    "secondary-container": "#cde6d1",
+                    "on-secondary-container": "#516857",
+                    "on-background": "#1c1b1b",
+                    "on-secondary-fixed": "#0b2013",
+                    "secondary-fixed": "#d0e9d4",
+                    "primary": "#010101",
+                    "outline": "#747878",
+                    "surface": "#fdf8f8",
+                    "surface-container-highest": "#e5e2e1",
+                    "tertiary-fixed-dim": "#b5c8df",
+                    "surface-variant": "#e5e2e1",
+                    "tertiary": "#000001",
+                    "primary-container": "#1c1c1c",
+                    "surface-tint": "#5f5e5e",
+                    "on-surface-variant": "#444748",
+                    "tertiary-container": "#091d2e",
+                    "tertiary-fixed": "#d1e4fb",
+                    "surface-bright": "#fdf8f8",
+                    "on-tertiary-fixed-variant": "#36485b",
+                    "on-secondary": "#ffffff",
+                    "error": "#ba1a1a",
+                    "on-secondary-fixed-variant": "#364c3c",
+                    "on-tertiary": "#ffffff",
+                    "inverse-surface": "#313030",
+                    "on-primary": "#ffffff",
+                    "primary-fixed-dim": "#c8c6c5",
+                    "on-error": "#ffffff",
+                    "on-tertiary-fixed": "#091d2e"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-desktop": "64px",
+                    "container-max": "1280px",
+                    "margin-mobile": "20px",
+                    "unit": "4px",
+                    "gutter": "24px"
+            },
+            "fontFamily": {
+                    "body-lg": ["Inter"],
+                    "headline-md": ["Hanken Grotesk"],
+                    "display-lg-mobile": ["Hanken Grotesk"],
+                    "body-md": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "headline-lg": ["Hanken Grotesk"],
+                    "label-md": ["Inter"],
+                    "display-lg": ["Hanken Grotesk"]
+            },
+            "fontSize": {
+                    "body-lg": ["18px", {"lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "500"}],
+                    "display-lg-mobile": ["40px", {"lineHeight": "1.1", "letterSpacing": "-0.03em", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "1.2", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "500"}],
+                    "label-md": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                    "display-lg": ["64px", {"lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+        .accordion-item.active .accordion-content {
+            max-height: 500px;
+        }
+        .accordion-item.active .accordion-icon {
+            transform: rotate(180deg);
+        }
+        .hairline-border {
+            border: 1px solid rgba(28, 27, 27, 0.08);
+        }
+        .ambient-shadow {
+            box-shadow: 0px 10px 30px rgba(0,0,0,0.04);
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md selection:bg-secondary-container selection:text-on-secondary-container">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-surface/90 backdrop-blur-md border-b border-outline-variant/10">
+<div class="flex justify-between items-center max-w-container-max mx-auto px-margin-desktop h-20">
+<div class="text-headline-md font-headline-md font-bold tracking-tighter text-primary">Nirvana</div>
+<div class="hidden md:flex items-center gap-8">
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Features</a>
+<a class="font-body-md text-body-md text-primary font-bold border-b-2 border-primary pb-1" href="#">Pricing</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">About</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Journal</a>
+</div>
+<div class="flex items-center gap-4">
+<button class="font-label-md text-label-md px-4 py-2 text-on-surface-variant hover:opacity-80 transition-opacity">Sign In</button>
+<button class="font-label-md text-label-md px-6 py-2.5 bg-primary text-on-primary rounded-[12px] hover:opacity-80 transition-opacity">Get Started</button>
+</div>
+</div>
+</nav>
+<main class="pt-32 pb-24">
+<!-- Hero Section -->
+<section class="max-w-container-max mx-auto px-margin-desktop text-center mb-20">
+<h1 class="font-display-lg text-display-lg mb-6 tracking-tighter">Simple tiers for <br/><span class="text-secondary italic font-serif">focused</span> minds.</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto">
+                Choose the path that fits your workflow. From individual focus to professional mastery, Nirvana scales with your ambition.
+            </p>
+</section>
+<!-- Pricing Cards -->
+<section class="max-w-container-max mx-auto px-margin-desktop grid md:grid-cols-2 gap-8 mb-32">
+<!-- Base Plan -->
+<div class="bg-surface-container-low hairline-border rounded-[12px] p-10 flex flex-col transition-all duration-300 hover:bg-surface-container-high">
+<div class="mb-8">
+<span class="text-label-sm font-label-sm uppercase tracking-widest text-on-surface-variant mb-4 block">Current Level</span>
+<h3 class="font-headline-lg text-headline-lg mb-2">Base</h3>
+<p class="text-on-surface-variant font-body-md">Essential tools for digital minimalism.</p>
+</div>
+<div class="mb-10 flex items-baseline gap-1">
+<span class="font-headline-lg text-headline-lg">$0</span>
+<span class="text-on-surface-variant font-label-md">/ lifetime</span>
+</div>
+<ul class="space-y-4 mb-12 flex-grow">
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[20px] text-secondary">check</span>
+<span class="font-body-md">Daily Focus Mode (2 hours)</span>
+</li>
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[20px] text-secondary">check</span>
+<span class="font-body-md">Minimal Markdown Editor</span>
+</li>
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[20px] text-secondary">check</span>
+<span class="font-body-md">Local-only data storage</span>
+</li>
+</ul>
+<button class="w-full py-4 hairline-border rounded-[12px] font-label-md text-label-md hover:bg-on-surface hover:text-white transition-all">Get Started</button>
+</div>
+<!-- Master Plan -->
+<div class="bg-surface-container hairline-border rounded-[12px] p-10 flex flex-col relative overflow-hidden transition-all duration-300 hover:border-secondary/30 ambient-shadow">
+<div class="absolute top-6 right-6 px-3 py-1 bg-secondary-container text-on-secondary-container rounded-full text-[10px] font-bold uppercase tracking-tighter">Recommended</div>
+<div class="mb-8">
+<span class="text-label-sm font-label-sm uppercase tracking-widest text-secondary mb-4 block">Professional</span>
+<h3 class="font-headline-lg text-headline-lg mb-2">Master</h3>
+<p class="text-on-surface-variant font-body-md">The complete suite for deep work performance.</p>
+</div>
+<div class="mb-10 flex items-baseline gap-1">
+<span class="font-headline-lg text-headline-lg">$12</span>
+<span class="text-on-surface-variant font-label-md">/ month</span>
+</div>
+<ul class="space-y-4 mb-12 flex-grow">
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[20px] text-secondary">check_circle</span>
+<span class="font-body-md">Unlimited Focus Mode</span>
+</li>
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[20px] text-secondary">check_circle</span>
+<span class="font-body-md">Cross-device Cloud Sync</span>
+</li>
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[20px] text-secondary">check_circle</span>
+<span class="font-body-md">Custom Atmospheric Soundscapes</span>
+</li>
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[20px] text-secondary">check_circle</span>
+<span class="font-body-md">Advanced Bio-metric Insights</span>
+</li>
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[20px] text-secondary">check_circle</span>
+<span class="font-body-md">Priority Support &amp; Beta Access</span>
+</li>
+</ul>
+<button class="w-full py-4 bg-secondary text-white rounded-[12px] font-label-md text-label-md hover:opacity-90 transition-all">Upgrade Now</button>
+</div>
+</section>
+<!-- Image Break -->
+<section class="max-w-container-max mx-auto px-margin-desktop mb-32">
+<div class="h-[400px] rounded-[24px] overflow-hidden hairline-border bg-stone-100">
+<img class="w-full h-full object-cover" data-alt="A hyper-minimalist home office workspace featuring a clean dark wood desk, a single elegant monitor, and a ceramic vase with a single branch. The lighting is soft morning sun, creating long, peaceful shadows. The entire aesthetic is monochromatic with deep forest green accents, reflecting a calm, premium atmosphere of focused work." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA9ZHaLzJdNlEBcSrAT9PT45vcFKgqWSEYnqmEC7bcOmi0fEPsMSaHYcvlzagP2DtTdvLxzErSzEeNeA50XFGrSocrR6rJOfvFTV2ScbtIn-uevG9JodepBFDmZiZI3OZ9MIVqEsZa-G5fDSFNyikZ3Q0YEFixNU2xW6uwe8slIQvEOsWtvNE241gOt8vTwZvJIHzSGOzear3IEX7GfaS6c_Ik-qcFnGMzO36kt4Y2Z4CXXKRmWUig3tby0NHihkDV-0rTM0UjrGw0"/>
+</div>
+</section>
+<!-- FAQ Section -->
+<section class="max-w-[800px] mx-auto px-margin-mobile">
+<div class="text-center mb-12">
+<h2 class="font-headline-lg text-headline-lg mb-4">Frequently Asked</h2>
+<p class="text-on-surface-variant font-body-md">Everything you need to know about the Nirvana workspace.</p>
+</div>
+<div class="space-y-4">
+<!-- FAQ Item 1 -->
+<div class="accordion-item hairline-border rounded-[12px] bg-surface-container-low cursor-pointer group" onclick="toggleAccordion(this)">
+<div class="flex justify-between items-center p-6">
+<h4 class="font-label-md text-label-md text-on-surface">How does Nirvana prioritize my privacy?</h4>
+<span class="material-symbols-outlined accordion-icon transition-transform duration-300">expand_more</span>
+</div>
+<div class="accordion-content">
+<div class="p-6 pt-0 text-on-surface-variant font-body-md border-t border-outline-variant/5">
+                            We utilize end-to-end encryption for all Master tier sync operations. On the Base tier, your data never leaves your device. We do not sell data, and we do not use trackers. Nirvana is built for you, not for advertisers.
+                        </div>
+</div>
+</div>
+<!-- FAQ Item 2 -->
+<div class="accordion-item hairline-border rounded-[12px] bg-surface-container-low cursor-pointer group" onclick="toggleAccordion(this)">
+<div class="flex justify-between items-center p-6">
+<h4 class="font-label-md text-label-md text-on-surface">Which browsers and platforms are supported?</h4>
+<span class="material-symbols-outlined accordion-icon transition-transform duration-300">expand_more</span>
+</div>
+<div class="accordion-content">
+<div class="p-6 pt-0 text-on-surface-variant font-body-md border-t border-outline-variant/5">
+                            Nirvana is currently available as a native macOS application, and as a web-app optimized for Chrome, Safari, and Firefox. An iOS companion app is included for Master subscribers.
+                        </div>
+</div>
+</div>
+<!-- FAQ Item 3 -->
+<div class="accordion-item hairline-border rounded-[12px] bg-surface-container-low cursor-pointer group" onclick="toggleAccordion(this)">
+<div class="flex justify-between items-center p-6">
+<h4 class="font-label-md text-label-md text-on-surface">Can I customize the visual aesthetic?</h4>
+<span class="material-symbols-outlined accordion-icon transition-transform duration-300">expand_more</span>
+</div>
+<div class="accordion-content">
+<div class="p-6 pt-0 text-on-surface-variant font-body-md border-t border-outline-variant/5">
+                            Absolutely. Master subscribers have access to a curated library of "Aesthetic Kits"—bespoke color palettes, custom typography pairings, and atmospheric shader backgrounds designed to enhance different types of mental tasks.
+                        </div>
+</div>
+</div>
+<!-- FAQ Item 4 -->
+<div class="accordion-item hairline-border rounded-[12px] bg-surface-container-low cursor-pointer group" onclick="toggleAccordion(this)">
+<div class="flex justify-between items-center p-6">
+<h4 class="font-label-md text-label-md text-on-surface">Is there a student discount available?</h4>
+<span class="material-symbols-outlined accordion-icon transition-transform duration-300">expand_more</span>
+</div>
+<div class="accordion-content">
+<div class="p-6 pt-0 text-on-surface-variant font-body-md border-t border-outline-variant/5">
+                            Yes, we offer a 50% discount on the Master plan for verified students and educators. Please reach out to our support team with your academic credentials to receive a unique redemption code.
+                        </div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full py-12 border-t border-outline-variant/10 bg-surface">
+<div class="flex flex-col md:flex-row justify-between items-center max-w-container-max mx-auto px-margin-desktop">
+<div class="mb-8 md:mb-0">
+<div class="font-headline-sm text-headline-sm font-bold text-primary mb-2">Nirvana</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant opacity-60">© 2024 Nirvana Editorial. All rights reserved.</p>
+</div>
+<div class="flex gap-8">
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Privacy</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Terms</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Twitter</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Support</a>
+</div>
+</div>
+</footer>
+<script>
+        function toggleAccordion(element) {
+            const isActive = element.classList.contains('active');
+            
+            // Close all other items
+            document.querySelectorAll('.accordion-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            
+            // Toggle current item
+            if (!isActive) {
+                element.classList.add('active');
+            }
+        }
+
+        // Simple mouse tracking for subtle interactive highlight on Master card
+        document.addEventListener('mousemove', (e) => {
+            const masterCard = document.querySelector('.bg-surface-container.ambient-shadow');
+            if (masterCard) {
+                const rect = masterCard.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                if (x > 0 && x < rect.width && y > 0 && y < rect.height) {
+                    masterCard.style.setProperty('--x', `${x}px`);
+                    masterCard.style.setProperty('--y', `${y}px`);
+                }
+            }
+        });
+    </script>
+</body></html>

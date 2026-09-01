@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stay Focused - Nirvana</title>
+  <link rel="stylesheet" href="blocked.css">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="background-effects">
+    <div class="glow-orb orb-1"></div>
+    <div class="glow-orb orb-2"></div>
+  </div>
+
+  <div class="blocked-container">
+    <!-- Calm State Area -->
+    <header class="header">
+      <div class="logo">
+        <div class="logo-dot"></div>
+        <span>Nirvana</span>
+      </div>
+    </header>
+
+    <main class="content">
+      <div class="message-card">
+        <div class="icon-pulse">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--primary-color)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+        </div>
+        
+        <h1 class="headline">Take a deep breath.</h1>
+        <p class="subheadline">
+          You are currently focusing. Nirvana blocked access to <span id="target-site" class="highlight-site">this website</span>.
+        </p>
+
+        <!-- Dynamic Timer -->
+        <div class="timer-card">
+          <div id="blocked-timer" class="timer-digits">00:00</div>
+          <div class="timer-label">remaining in this focus session</div>
+        </div>
+
+        <!-- Motivational Quote -->
+        <div class="quote-box">
+          <p id="quote-text" class="quote">"Concentrate every minute like a Roman and a man on doing what's before you with perfect and simple dignity."</p>
+          <p id="quote-author" class="quote-author">— Marcus Aurelius</p>
+        </div>
+
+        <!-- Actions -->
+        <div class="action-buttons">
+          <button id="back-btn" class="btn btn-primary">Go Back to Work</button>
+          <button id="dashboard-btn" class="btn btn-secondary">Open Dashboard</button>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <span>Nirvana Companion Extension</span>
+    </footer>
+  </div>
+  <script src="blocked.js"></script>
+</body>
+</html>

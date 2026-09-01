@@ -1,0 +1,532 @@
+<html class="light" lang="en"><head>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/></head><body class="bg-surface selection:bg-secondary/20 overflow-x-hidden">html
+
+
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Nirvana — Your Browser. Finally Free.</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+    :root {
+      --bg-warm-white: #fdf8f8; /* From surface-bright in config */
+      --charcoal: #1c1b1b; /* From on-background in config */
+    }
+    body {
+      background-color: var(--bg-warm-white);
+      color: var(--charcoal);
+      -webkit-font-smoothing: antialiased;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .hairline-border {
+      border: 1px solid rgba(28, 27, 27, 0.08);
+    }
+  </style>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+                  "on-error": "#ffffff",
+                  "surface-bright": "#fdf8f8",
+                  "primary": "#010101",
+                  "secondary": "#4d6453",
+                  "tertiary-fixed-dim": "#b5c8df",
+                  "inverse-on-surface": "#f4f0ef",
+                  "on-background": "#1c1b1b",
+                  "on-tertiary-container": "#73869a",
+                  "surface-container-low": "#f7f3f2",
+                  "on-tertiary": "#ffffff",
+                  "surface-variant": "#e5e2e1",
+                  "primary-fixed-dim": "#c8c6c5",
+                  "outline": "#747878",
+                  "surface": "#fdf8f8",
+                  "background": "#fdf8f8",
+                  "on-primary-fixed-variant": "#474746",
+                  "surface-container-high": "#ebe7e6",
+                  "on-secondary": "#ffffff",
+                  "error-container": "#ffdad6",
+                  "on-error-container": "#93000a",
+                  "outline-variant": "#c4c7c7",
+                  "on-secondary-fixed": "#0b2013",
+                  "inverse-surface": "#313030",
+                  "surface-container": "#f1edec",
+                  "error": "#ba1a1a",
+                  "on-primary-fixed": "#1b1b1b",
+                  "on-secondary-fixed-variant": "#364c3c",
+                  "inverse-primary": "#c8c6c5",
+                  "secondary-fixed": "#d0e9d4",
+                  "on-surface-variant": "#444748",
+                  "primary-container": "#1c1c1c",
+                  "surface-tint": "#5f5e5e",
+                  "on-surface": "#1c1b1b",
+                  "secondary-fixed-dim": "#b4cdb8",
+                  "surface-dim": "#ddd9d8",
+                  "surface-container-highest": "#e5e2e1",
+                  "on-tertiary-fixed-variant": "#36485b",
+                  "surface-container-lowest": "#ffffff",
+                  "tertiary-fixed": "#d1e4fb",
+                  "secondary-container": "#cde6d1",
+                  "on-primary": "#ffffff",
+                  "tertiary": "#000001",
+                  "primary-fixed": "#e5e2e1",
+                  "on-secondary-container": "#516857",
+                  "tertiary-container": "#091d2e",
+                  "on-tertiary-fixed": "#091d2e",
+                  "on-primary-container": "#858484"
+          },
+          "borderRadius": {
+                  "DEFAULT": "0.25rem",
+                  "lg": "0.5rem",
+                  "xl": "0.75rem",
+                  "full": "9999px"
+          },
+          "spacing": {
+                  "unit": "4px",
+                  "container-max": "1280px",
+                  "margin-mobile": "20px",
+                  "margin-desktop": "64px",
+                  "gutter": "24px"
+          },
+          "fontFamily": {
+                  "display-lg-mobile": ["Hanken Grotesk"],
+                  "label-sm": ["Inter"],
+                  "label-md": ["Inter"],
+                  "display-lg": ["Hanken Grotesk"],
+                  "headline-md": ["Hanken Grotesk"],
+                  "headline-lg": ["Hanken Grotesk"],
+                  "body-md": ["Inter"],
+                  "body-lg": ["Inter"]
+          },
+          "fontSize": {
+                  "display-lg-mobile": ["40px", {"lineHeight": "1.1", "letterSpacing": "-0.03em", "fontWeight": "600"}],
+                  "label-sm": ["12px", {"lineHeight": "1.2", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                  "label-md": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                  "display-lg": ["64px", {"lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "600"}],
+                  "headline-md": ["24px", {"lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "500"}],
+                  "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "500"}],
+                  "body-md": ["16px", {"lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400"}],
+                  "body-lg": ["18px", {"lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400"}]
+          }
+        },
+      },
+    }
+  </script>
+<!-- Top Navigation Bar -->
+<header class="fixed top-0 w-full z-50 bg-surface/90 backdrop-blur-md border-b border-outline-variant/30">
+<div class="flex justify-between items-center h-20 px-margin-desktop max-w-container-max mx-auto">
+<div class="font-display-lg text-headline-md tracking-tighter text-primary">Nirvana</div>
+<nav class="hidden md:flex items-center gap-8">
+<a class="font-label-md text-label-md text-primary font-semibold border-b border-primary" href="#">Features</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors" href="#">Solutions</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors" href="#">Pricing</a>
+</nav>
+<div class="flex items-center gap-4">
+<button class="bg-primary text-on-primary px-6 py-3 rounded-[12px] font-label-md text-label-md hover:opacity-80 transition-opacity active:scale-95 duration-150">
+          Install Extension
+        </button>
+</div>
+</div>
+</header>
+<main class="pt-20">
+<!-- Hero Section -->
+<section class="relative pt-24 pb-32 overflow-hidden px-margin-mobile md:px-margin-desktop">
+<div class="max-w-container-max mx-auto text-center reveal active">
+<h1 class="font-display-lg text-display-lg-mobile md:text-display-lg max-w-4xl mx-auto mb-6 text-primary">
+          Your Browser. Finally Free from Distractions.
+        </h1>
+<p class="font-body-lg text-body-lg max-w-2xl mx-auto mb-10 text-on-surface-variant">
+          Nirvana removes distracting feeds, blocks time-wasting websites, simplifies cluttered pages, and helps you stay focused while studying, working, or building.
+        </p>
+<div class="flex flex-col md:flex-row items-center justify-center gap-4 mb-20">
+<button class="bg-primary text-on-primary px-8 py-4 rounded-[12px] font-label-md text-label-md hover:opacity-90 transition-all shadow-sm">
+            Install Extension
+          </button>
+<button class="border border-outline-variant text-primary px-8 py-4 rounded-[12px] font-label-md text-label-md hover:bg-surface-container-low transition-all">
+            See It in Action
+          </button>
+</div>
+<!-- Large Browser Mockup -->
+<div class="relative max-w-5xl mx-auto">
+<div class="hairline-border bg-surface-container-lowest rounded-xl overflow-hidden shadow-xl shadow-black/[0.03]">
+<!-- Browser Header -->
+<div class="bg-surface-container h-12 flex items-center px-4 gap-2 border-b border-outline-variant/20">
+<div class="flex gap-1.5">
+<div class="w-2.5 h-2.5 rounded-full bg-outline-variant"></div>
+<div class="w-2.5 h-2.5 rounded-full bg-outline-variant"></div>
+<div class="w-2.5 h-2.5 rounded-full bg-outline-variant"></div>
+</div>
+<div class="mx-auto bg-surface-container-low px-4 py-1 rounded-md text-[11px] text-on-surface-variant w-1/2 text-left flex items-center gap-2">
+<span class="material-symbols-outlined text-[14px]">lock</span> nirvana.app/workspace
+              </div>
+</div>
+<!-- Canvas -->
+<div class="aspect-video relative overflow-hidden bg-surface-container-low">
+<div class="w-full h-full bg-cover bg-center opacity-80" data-alt="A clean, minimalist high-end digital workspace interface with expansive white space, a central focused editor window with sans-serif typography, and subtle UI elements. The lighting is bright and even, evoking a sense of digital calm and professional focus. A deep forest green accent is used for the primary focus button, maintaining an editorial and premium aesthetic." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAdlvK0S8ZX5QKkwguOsxZxuVxNLQGbm04qHHB5JjFLhCWDMUNWefS2RuvdVbcQw0yEOQ24rbGDle2aIUglstWd7QffvVNaoNz8Rme0TiNHA8IeuEBUe73i8_ztFOcE_cl-KlEDg97w6uwfYcoPWLHGb8wrOaGSMdrV_FkZ-0gt3IPmLdVAmvwGAVzf1_kSpqBmjVsu9k9fnO1_A-eQrI9aTKJfCgXq7TuBho6ka9aXL2qktJUtbJnwXiseppPVqHoKt66udmJZGKo')"></div>
+<!-- Floating UI Badges -->
+<div class="absolute top-10 left-10 p-4 bg-white/90 backdrop-blur shadow-sm rounded-xl border border-outline-variant/30 flex items-center gap-3 animate-bounce shadow-2xl" style="animation-duration: 3s">
+<div class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-container">
+<span class="material-symbols-outlined">timer</span>
+</div>
+<div class="text-left">
+<p class="font-label-sm text-[10px] uppercase text-on-surface-variant">Time Saved Today</p>
+<p class="font-headline-md text-headline-md text-primary">2h 14m</p>
+</div>
+</div>
+<div class="absolute bottom-10 right-10 p-4 bg-primary text-white shadow-sm rounded-xl border border-white/10 flex items-center gap-3 animate-pulse">
+<div class="w-3 h-3 rounded-full bg-green-400"></div>
+<div class="text-left">
+<p class="font-label-sm text-[10px] uppercase opacity-70">Focus Session</p>
+<p class="font-label-md text-label-md">Deep Work Active</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Before & After Comparison -->
+<section class="py-32 bg-surface-container-low px-margin-mobile md:px-margin-desktop">
+<div class="max-w-container-max mx-auto reveal">
+<div class="text-center mb-16">
+<h2 class="font-display-lg text-headline-lg md:text-headline-lg text-primary mb-4">The Nirvana Effect</h2>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-xl mx-auto">Reclaim your mental bandwidth by stripping away the noise designed to keep you clicking.</p>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
+<!-- Before -->
+<div class="flex flex-col">
+<p class="font-label-md text-label-md text-on-surface-variant mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px]">close</span> Before
+            </p>
+<div class="flex-grow hairline-border bg-white rounded-xl overflow-hidden grayscale-[0.2]">
+<div class="w-full h-[400px] bg-cover bg-center opacity-60" data-alt="A simulated video platform interface cluttered with red notification bubbles, flashing sidebar advertisements, infinite-scroll recommendation grids, and bright, attention-grabbing text. The layout is chaotic and overwhelming, using a high-contrast palette of harsh reds and yellows to emphasize digital distraction and sensory overload in a browser window." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCjm8i8qH3OiQt4oqdN09JzMMH6OHYk0qnv-qspW_NrDj3jsKXQa54ctS82MOPdFW67lXYfapvBIL02rE9qPvQONLAeBXZJwYvIoLed67EGQ_XfNiIfUt8Kpk9GU77fAKnCIDGFbWj3tdwUhe5ZX9Kvmq74I_ZHb6DK5d_QxbVts9pEpyRGFDBRUKj9i13OiqUFC0OWZ30ate9OiU1F37ECkbKcnQlNJCQFC3Gp_P2GC2Kf90y7hW3810JzT1uADrDSmlSZATQNVhw')"></div>
+<div class="p-6 bg-white border-t border-outline-variant/20">
+<p class="font-body-md text-body-md text-primary font-medium">Addictive Feeds &amp; Noise</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Recommended content specifically designed to hijack your dopamine loop.</p>
+</div>
+</div>
+</div>
+<!-- After -->
+<div class="flex flex-col">
+<p class="font-label-md text-label-md text-primary mb-4 flex items-center gap-2 font-bold">
+<span class="material-symbols-outlined text-[16px] text-secondary">check</span> After
+            </p>
+<div class="flex-grow hairline-border bg-white rounded-xl overflow-hidden shadow-2xl">
+<div class="w-full h-[400px] bg-cover bg-center" data-alt="The same video platform interface from the previous view, but completely transformed. The sidebars are gone, the infinite scroll is disabled, and only the central video player remains. The background is a soft, muted beige, and a subtle 'Focus Active' badge sits in the corner. The aesthetic is clean, modernist, and calm, focusing solely on the intentional content." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAujzPqt0fSswp93AlyvZD_KiH8HWzF__lvMZCVrzupORI6lhO4TsY_5OqsZlYQPxndC4Ocwhv-bZI88_RfUcOgi6d4IcK2OjxIGWjDdM-Vl2rgbQ_dglTerx8GagcQUwzwYB5udrXPe3sdHSbh3GnZUW3omw76XPD3Kf244MH_700nQj-f21dREbOV5bHZzv3GC9zAkGhSnrjaA_K5HKOhV3qq_ThPWzk_LqDKdcshi2kKodu13A_goCe6arNhm2srnwNk6VjgAz4')"></div>
+<div class="p-6 bg-white border-t border-outline-variant/20">
+<p class="font-body-md text-body-md text-primary font-medium">Pure Intentional Flow</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">The content you came for, and absolutely nothing else. Clean and undisturbed.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Editorial Features -->
+<section class="py-32 px-margin-mobile md:px-margin-desktop bg-surface">
+<div class="max-w-container-max mx-auto space-y-40">
+<!-- Feature 1 -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center reveal">
+<div class="order-2 lg:order-1">
+<div class="bg-surface-container-lowest hairline-border rounded-2xl p-4 overflow-hidden">
+<div class="aspect-video bg-cover bg-center rounded-xl" data-alt="A high-fidelity UI representation of a website blocking tool. It shows a list of domain names like 'youtube.com' and 'twitter.com' with sleek toggle switches in a Deep Forest Green 'Active' state. The interface is clean, uses Inter typography, and is set against a warm white background with generous padding, conveying a sense of control and premium software design." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBFQ2RVXxqBand8EP_ezOGjVFh6bMnYe-_o_v9lSOZMQvamITokrIaDb_sXeAkdF1TX0AX6nN9-RPuksTEC4FAdusCmCek-9M1XSMkZGv2mXOA5QRhlZEib_Y1z3DAf3DH5gLtTX40v5mmDx9hwdMdeQlGF3P3lf0-pTp9z-WoqcaqX4v3E51HRAvZgJzubdsvhagm9DQnGSpWkrXjT8sjn3YKxBoQ8nS2jhkj0TFm5UJ5lgJdHWCGaAfcyt-TMPfkMAXgz1Wj-YRk')"></div>
+</div>
+</div>
+<div class="order-1 lg:order-2 space-y-6">
+<div class="inline-block px-3 py-1 bg-stone-100 rounded-full font-label-sm text-label-sm text-on-surface-variant">Focus Core</div>
+<h3 class="font-display-lg text-headline-lg text-primary">Block Distracting Websites</h3>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Set your boundaries. Choose which sites to block during focus hours, or let Nirvana's intelligent engine automatically identify time-sinks based on your behavior.</p>
+<ul class="space-y-3">
+<li class="flex items-start gap-2 font-body-md text-body-md text-primary">
+<span class="material-symbols-outlined text-secondary pt-0.5">verified</span> Hard-blocking during focus sessions
+              </li>
+<li class="flex items-start gap-2 font-body-md text-body-md text-primary">
+<span class="material-symbols-outlined text-secondary pt-0.5">verified</span> Custom redirect pages to keep you on track
+              </li>
+</ul>
+</div>
+</div>
+<!-- Feature 2 -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center reveal">
+<div class="space-y-6">
+<div class="inline-block px-3 py-1 bg-stone-100 rounded-full font-label-sm text-label-sm text-on-surface-variant">Algorithmic Zen</div>
+<h3 class="font-display-lg text-headline-lg text-primary">Hide Addictive Feeds</h3>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Keep the functionality, lose the temptation. Nirvana selectively hides recommendation feeds, comments sections, and 'Up Next' queues on the world's most popular platforms.</p>
+<div class="flex gap-4">
+<div class="px-4 py-2 bg-surface-container border border-outline-variant/30 rounded-lg text-sm text-on-surface-variant">LinkedIn</div>
+<div class="px-4 py-2 bg-surface-container border border-outline-variant/30 rounded-lg text-sm text-on-surface-variant">YouTube</div>
+<div class="px-4 py-2 bg-surface-container border border-outline-variant/30 rounded-lg text-sm text-on-surface-variant">Reddit</div>
+</div>
+</div>
+<div class="bg-surface-container-lowest hairline-border rounded-2xl p-4 overflow-hidden shadow-inner">
+<div class="aspect-video bg-cover bg-center rounded-xl" data-alt="A macro-shot of a UI dashboard component showing 'Daily Insights'. It features a sleek line chart visualizing focus levels throughout the day using a muted charcoal and navy color palette. The UI is minimalist, with clean labels and 1.5px stroke weight icons. The overall mood is analytical, premium, and calm, highlighting personal productivity data in a sophisticated manner." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBgq3y647ncGJS8efHmX8KIJDivwromvTXCp06ZGXcW7iszcJ1pzJgvEZpg6BkRTeIUnLnB8mo2fv4TYQIam3vd7YG7KVaAnzH7qMlfLTg-vZeWmqQMdbw7GemSqdh2aZIdnxY__LPt3ia2w7IUe9bSEiwXQyJtAdbzM3h4xGyX-wTkxjnKan-RscmbW88FJKw83RQbYdHS1nYu1sOR8_ykork8MkwDNDcfd55-Cp1okswI8JyInYeZhPNq9mIuU9I_WgpKGywspl8')"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- Extension Showcase -->
+<section class="py-32 bg-primary text-on-primary px-margin-mobile md:px-margin-desktop">
+<div class="max-w-container-max mx-auto grid grid-cols-1 lg:grid-cols-2 gap-24 items-center">
+<div class="reveal">
+<h2 class="font-display-lg text-display-lg-mobile md:text-headline-lg mb-6">Always one click away.</h2>
+<p class="font-body-lg text-body-lg text-primary-fixed mb-10 opacity-80">
+            The Nirvana extension lives in your toolbar, ready to guard your focus. Start sessions, check your daily score, and toggle distractions without leaving your current tab.
+          </p>
+<div class="space-y-6">
+<div class="flex items-center gap-4 p-4 border border-white/10 rounded-xl hover:bg-white/5 transition-colors group">
+<div class="w-12 h-12 rounded-lg bg-white/10 flex items-center justify-center group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-white">bolt</span>
+</div>
+<div>
+<p class="font-label-md text-label-md">Instant Flow Mode</p>
+<p class="text-sm opacity-60">One click to block all pre-set distractions.</p>
+</div>
+</div>
+<div class="flex items-center gap-4 p-4 border border-white/10 rounded-xl hover:bg-white/5 transition-colors group">
+<div class="w-12 h-12 rounded-lg bg-white/10 flex items-center justify-center group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-white">leaderboard</span>
+</div>
+<div>
+<p class="font-label-md text-label-md">Live Focus Score</p>
+<p class="text-sm opacity-60">Real-time feedback on your current session quality.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Extension Popup Mockup -->
+<div class="flex justify-center reveal">
+<div class="w-[320px] bg-white rounded-2xl shadow-2xl p-6 text-charcoal border border-outline-variant/20">
+<div class="flex justify-between items-center mb-8">
+<span class="font-display-lg text-headline-md tracking-tighter text-primary">Nirvana</span>
+<span class="material-symbols-outlined text-on-surface-variant">settings</span>
+</div>
+<div class="text-center mb-10">
+<div class="relative inline-block mb-4">
+<svg class="w-32 h-32 transform -rotate-90">
+<circle class="text-stone-100" cx="64" cy="64" fill="transparent" r="60" stroke="currentColor" stroke-width="4"></circle>
+<circle class="text-secondary" cx="64" cy="64" fill="transparent" r="60" stroke="currentColor" stroke-dasharray="377" stroke-dashoffset="22" stroke-width="4"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="font-display-lg text-display-lg-mobile text-[24px]">94</span>
+<span class="text-[10px] font-label-sm text-on-surface-variant uppercase">Score</span>
+</div>
+</div>
+<h4 class="font-headline-md text-headline-md text-primary">Focusing Active</h4>
+<p class="text-sm text-on-surface-variant">24:12 remaining</p>
+</div>
+<button class="w-full bg-primary text-white py-4 rounded-xl font-label-md text-label-md mb-6 hover:opacity-90">
+              End Session
+            </button>
+<div class="space-y-4 border-t border-outline-variant/20 pt-6">
+<div class="flex justify-between items-center">
+<span class="text-sm font-medium">Auto-Blocker</span>
+<div class="w-10 h-5 bg-secondary rounded-full flex items-center px-1">
+<div class="w-3 h-3 bg-white rounded-full translate-x-5"></div>
+</div>
+</div>
+<div class="flex justify-between items-center opacity-50">
+<span class="text-sm font-medium">Smart Whitelist</span>
+<div class="w-10 h-5 bg-stone-200 rounded-full flex items-center px-1">
+<div class="w-3 h-3 bg-white rounded-full"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Dashboard Preview -->
+<section class="py-32 px-margin-mobile md:px-margin-desktop overflow-hidden">
+<div class="max-w-container-max mx-auto reveal">
+<div class="flex flex-col md:flex-row justify-between items-end gap-8 mb-16">
+<div class="max-w-xl">
+<h2 class="font-display-lg text-headline-lg md:text-headline-lg text-primary mb-4">The Command Center for Focus</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Analyze your habits, track your streaks, and optimize your working hours with Nirvana's comprehensive dashboard.</p>
+</div>
+<button class="font-label-md text-label-md text-primary flex items-center gap-2 hover:underline">
+            Explore Dashboard <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+<!-- Bento Grid Dashboard -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-6 h-auto md:h-[600px]">
+<div class="md:col-span-8 bg-surface-container-low hairline-border rounded-2xl p-8 relative overflow-hidden group">
+<h4 class="font-label-md text-label-md text-on-surface-variant mb-6">Weekly Focus Hours</h4>
+<div class="w-full h-[400px] bg-cover bg-center rounded-xl" data-alt="A sophisticated data visualization dashboard showing weekly productivity levels. It features high-fidelity line graphs and bar charts in charcoal and light beige tones. The UI is incredibly clean, using large typography for key numbers and subtle grid lines for the charts. The lighting feels like a professional workspace at dawn, crisp and inspiring." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuA4b7zjP6KUZONg9qKT-17ZeVxylYJ9VG11s9FMmXwbFT7roKS3dlhvB4OOk0JWst4rsU2PnLxMknkD_47VPttlWHgqZraYDckzskcdC7Je0qj0BkbouQTKAb03fwCySWWYZcIVac7kPh28nRqqzSfZAMBWKgYsWolkiwaDK3RTH8-wC1rOyd919Z04VsvEckHbyL_uvl-xFr9m5Q5W6ZjUVpVAcBML4B5KItQyda04ZFxWVfTSY-OKCLQZFUXXYQBB8t87fmcT7oc')"></div>
+</div>
+<div class="md:col-span-4 flex flex-col gap-6">
+<div class="flex-1 bg-secondary-container text-on-secondary-container hairline-border rounded-2xl p-8 flex flex-col justify-between">
+<span class="material-symbols-outlined text-4xl">local_fire_department</span>
+<div>
+<p class="text-6xl font-display-lg mb-2">12</p>
+<p class="font-label-md text-label-md uppercase">Day Focus Streak</p>
+</div>
+</div>
+<div class="flex-1 bg-surface-container-high hairline-border rounded-2xl p-8">
+<h4 class="font-label-md text-label-md text-on-surface-variant mb-4">Top Blocked Sites</h4>
+<div class="space-y-4">
+<div class="flex justify-between items-center">
+<span class="text-sm font-medium">youtube.com</span>
+<span class="text-xs font-bold bg-white px-2 py-1 rounded">42 times</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-sm font-medium">twitter.com</span>
+<span class="text-xs font-bold bg-white px-2 py-1 rounded">28 times</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-sm font-medium">news.ycombinator.com</span>
+<span class="text-xs font-bold bg-white px-2 py-1 rounded">14 times</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- How It Works -->
+<section class="py-32 bg-surface-container-low px-margin-mobile md:px-margin-desktop">
+<div class="max-w-container-max mx-auto reveal">
+<h2 class="font-display-lg text-headline-lg text-center mb-20 text-primary">Three steps to clarity.</h2>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-16">
+<div class="text-center group">
+<div class="w-16 h-16 rounded-full bg-white border border-outline-variant/30 flex items-center justify-center mx-auto mb-8 font-display-lg text-headline-md group-hover:bg-primary group-hover:text-white transition-colors duration-300">1</div>
+<h3 class="font-headline-md text-headline-md mb-4 text-primary">Install</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Add the Nirvana extension to Chrome, Brave, or Edge in seconds.</p>
+</div>
+<div class="text-center group">
+<div class="w-16 h-16 rounded-full bg-white border border-outline-variant/30 flex items-center justify-center mx-auto mb-8 font-display-lg text-headline-md group-hover:bg-primary group-hover:text-white transition-colors duration-300">2</div>
+<h3 class="font-headline-md text-headline-md mb-4 text-primary">Choose</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Select your primary distractors or choose a focus template.</p>
+</div>
+<div class="text-center group">
+<div class="w-16 h-16 rounded-full bg-white border border-outline-variant/30 flex items-center justify-center mx-auto mb-8 font-display-lg text-headline-md group-hover:bg-primary group-hover:text-white transition-colors duration-300">3</div>
+<h3 class="font-headline-md text-headline-md mb-4 text-primary">Flow</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Enter a state of deep focus and get your best work done.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Testimonials -->
+<section class="py-32 px-margin-mobile md:px-margin-desktop">
+<div class="max-w-container-max mx-auto reveal">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<div class="p-10 hairline-border bg-white rounded-2xl flex flex-col justify-between italic text-on-surface-variant font-body-lg text-body-lg">
+            "Nirvana changed how I browse. I finally feel in control of my attention again. It's the digital detox I didn't know I needed."
+            <div class="mt-12 not-italic font-label-md text-label-md text-primary flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-stone-100 flex items-center justify-center font-bold">EV</div>
+              Elena V. — Writer
+            </div>
+</div>
+<div class="p-10 hairline-border bg-white rounded-2xl flex flex-col justify-between italic text-on-surface-variant font-body-lg text-body-lg">
+            "The daily focus scores are addictive in the best way possible. I've increased my billable hours by 30% since installing it."
+            <div class="mt-12 not-italic font-label-md text-label-md text-primary flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-stone-100 flex items-center justify-center font-bold">MC</div>
+              Marcus C. — Developer
+            </div>
+</div>
+<div class="p-10 hairline-border bg-white rounded-2xl flex flex-col justify-between italic text-on-surface-variant font-body-lg text-body-lg">
+            "Most focus tools are too aggressive or too ugly. Nirvana feels like a luxury watch for your productivity. Pure elegance."
+            <div class="mt-12 not-italic font-label-md text-label-md text-primary flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-stone-100 flex items-center justify-center font-bold">SH</div>
+              Sarah H. — Designer
+            </div>
+</div>
+</div>
+</div>
+</section>
+<!-- Final CTA -->
+<section class="py-40 bg-surface text-center px-margin-mobile reveal">
+<div class="max-w-3xl mx-auto">
+<h2 class="font-display-lg text-display-lg-mobile md:text-display-lg text-primary mb-8">Ready for true focus?</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-12">Join 50,000+ professionals reclaiming their time today.</p>
+<div class="flex flex-col md:flex-row items-center justify-center gap-4">
+<button class="w-full md:w-auto bg-primary text-on-primary px-10 py-5 rounded-[12px] font-label-md text-label-md hover:opacity-90 shadow-xl transition-all">
+            Get Nirvana for Chrome
+          </button>
+<button class="w-full md:w-auto border border-outline-variant text-primary px-10 py-5 rounded-[12px] font-label-md text-label-md hover:bg-surface-container-low transition-all">
+            Contact Enterprise
+          </button>
+</div>
+<p class="mt-8 text-sm text-on-surface-variant opacity-60">No credit card required. Free 14-day trial.</p>
+</div>
+</section>
+</main>
+<footer class="bg-surface-container-low w-full py-16 border-t border-outline-variant/20">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter px-margin-desktop max-w-container-max mx-auto">
+<div>
+<div class="font-display-lg text-headline-md tracking-tighter text-primary mb-6">Nirvana</div>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-xs">Building the future of conscious digital consumption.</p>
+</div>
+<div>
+<h5 class="font-label-md text-label-md text-primary mb-6">Product</h5>
+<ul class="space-y-4">
+<li><a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Extension</a></li>
+<li><a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Dashboard</a></li>
+<li><a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Integrations</a></li>
+</ul>
+</div>
+<div>
+<h5 class="font-label-md text-label-md text-primary mb-6">Support</h5>
+<ul class="space-y-4">
+<li><a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Security</a></li>
+<li><a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Terms</a></li>
+<li><a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Privacy</a></li>
+</ul>
+</div>
+<div>
+<h5 class="font-label-md text-label-md text-primary mb-6">Newsletter</h5>
+<p class="font-label-sm text-label-sm text-on-surface-variant mb-4">Tips for digital calm.</p>
+<div class="flex">
+<input class="bg-surface border border-outline-variant/30 rounded-l-[12px] px-4 py-2 w-full focus:ring-0 focus:border-secondary" placeholder="Email" type="email"/>
+<button class="bg-primary text-white px-4 py-2 rounded-r-[12px]">
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<div class="max-w-container-max mx-auto px-margin-desktop mt-16 pt-8 border-t border-outline-variant/10">
+<p class="font-label-sm text-label-sm text-on-surface-variant text-center">© 2024 Nirvana. All rights reserved.</p>
+</div>
+</footer>
+<script>
+    // Intersection Observer for Scroll Reveal
+    const observerOptions = {
+      root: null,
+      rootMargin: '0px',
+      threshold: 0.1
+    };
+
+    const revealElements = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+        }
+      });
+    }, observerOptions);
+
+    revealElements.forEach(el => observer.observe(el));
+
+    // Dynamic Header Blur on Scroll
+    window.addEventListener('scroll', () => {
+      const header = document.querySelector('header');
+      if (window.scrollY > 20) {
+        header.classList.add('shadow-sm');
+      } else {
+        header.classList.remove('shadow-sm');
+      }
+    });
+  </script>
+</body></html>

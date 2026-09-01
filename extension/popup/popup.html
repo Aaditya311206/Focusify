@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nirvana Companion</title>
+  <link rel="stylesheet" href="popup.css">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="popup-container">
+    <!-- Header -->
+    <header class="header">
+      <div class="logo-area">
+        <div class="logo-dot"></div>
+        <span class="logo-text">Nirvana</span>
+      </div>
+      <span id="status-badge" class="badge idle">Idle</span>
+    </header>
+
+    <!-- Main Content Panes -->
+    <main class="main-content">
+      <!-- 1. FOCUS TAB -->
+      <div id="tab-focus" class="tab-pane active">
+        <div class="timer-section">
+          <div class="timer-display-container">
+            <svg class="progress-ring" width="120" height="120">
+              <circle class="progress-ring__circle-bg" stroke="rgba(255, 255, 255, 0.05)" stroke-width="6" fill="transparent" r="52" cx="60" cy="60"/>
+              <circle id="timer-progress" class="progress-ring__circle" stroke="var(--primary-color)" stroke-width="6" stroke-linecap="round" fill="transparent" r="52" cx="60" cy="60"/>
+            </svg>
+            <div class="timer-text-container">
+              <div id="timer-text" class="timer-digits">25:00</div>
+              <div id="timer-subtext" class="timer-subtext">Remaining</div>
+            </div>
+          </div>
+          
+          <div class="control-actions">
+            <button id="toggle-btn" class="btn btn-primary">Start Focus</button>
+          </div>
+        </div>
+
+        <section class="info-section">
+          <div class="info-row">
+            <span class="info-label">Active Blocked Sites</span>
+            <span id="blocked-count" class="info-value">0</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Distractions Avoided</span>
+            <span id="avoided-count" class="info-value">0</span>
+          </div>
+        </section>
+      </div>
+
+      <!-- 2. SHIELDS TAB -->
+      <div id="tab-shields" class="tab-pane">
+        <div class="shields-section">
+          <h3 class="pane-title">Shielded Sites</h3>
+          <p class="pane-desc">Sites blocked during focus sessions.</p>
+          
+          <form id="quick-add-form" class="quick-add-group">
+            <input type="text" id="quick-add-input" placeholder="Block domain (e.g. reddit.com)" required />
+            <button type="submit" class="btn-add-tag">+</button>
+          </form>
+
+          <div id="mini-list" class="mini-list">
+            <!-- Dynamic tags -->
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. PROFILE / SETTINGS TAB -->
+      <div id="tab-profile" class="tab-pane">
+        <div class="profile-section">
+          <!-- Auth card -->
+          <div id="profile-card" class="profile-card free">
+            <div class="avatar-container">
+              <div id="profile-avatar" class="profile-avatar">G</div>
+            </div>
+            <div class="profile-details">
+              <h4 id="profile-name">Guest User</h4>
+              <span id="profile-email">Nirvana Free Tier</span>
+            </div>
+            <button id="auth-action-btn" class="btn-auth-action">Sign In</button>
+          </div>
+
+          <!-- Theme settings -->
+          <div class="theme-settings-container">
+            <h4 class="settings-title">Appearance</h4>
+            <div class="theme-options">
+              <label class="theme-option">
+                <input type="radio" name="theme-choice" value="light" />
+                <span class="theme-box">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+                  Light
+                </span>
+              </label>
+              <label class="theme-option">
+                <input type="radio" name="theme-choice" value="dark" />
+                <span class="theme-box">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+                  Dark
+                </span>
+              </label>
+              <label class="theme-option">
+                <input type="radio" name="theme-choice" value="system" checked />
+                <span class="theme-box">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+                  System
+                </span>
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Bottom Navigation Bar -->
+    <nav class="navbar">
+      <button class="nav-btn active" data-target="focus">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+        <span>Focus</span>
+      </button>
+      <button class="nav-btn" data-target="shields">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+        <span>Shields</span>
+      </button>
+      <button class="nav-btn" data-target="profile">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+        <span>Profile</span>
+      </button>
+    </nav>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
